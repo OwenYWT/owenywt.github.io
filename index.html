@@ -548,23 +548,19 @@ dialog::backdrop{background:rgb(12 32 61 / var(--reader-backdrop-opacity));backd
 
 .site-nav a,.identity,.language{white-space:nowrap}
 
-/* Skills share the three mountain scenes with the home page. */
-.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,32px);margin-top:32px}
-.skill-card{position:relative;display:flex;flex-direction:column;min-width:0}
-.skill-link:after{content:"";position:absolute;inset:0;border-radius:var(--round)}
-.skill-art{display:block;width:100%;position:relative;overflow:hidden;border-radius:var(--round);background:var(--surface-control);aspect-ratio:2.12}
-.skill-art img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:62% 50%;transition:transform .65s var(--motion-ease)}
-.skill-art svg{color:#203d62;position:absolute;inset:0 auto 0 7%;margin:auto;height:73%;width:38%;stroke-width:2.5;filter:drop-shadow(0 5px 4px #17295233);transition:transform var(--move)}
-.skill-heading{margin:18px 0 8px;font-size:1.3rem;line-height:1.4;letter-spacing:-.025em}
-.skill-heading .skill-id{display:inline-block;margin-left:12px;white-space:nowrap}
+/* Skills */
+.skill-list{margin-top:32px;border-bottom:1px solid var(--line)}
+.skill-row{border-top:1px solid var(--line)}
+.skill-summary{position:relative;display:grid;grid-template-columns:18% minmax(0,1fr) auto 36px;align-items:center;gap:clamp(16px,2vw,30px);padding:22px 0}
+.skill-heading{font-size:1.24rem;line-height:1.4;letter-spacing:-.025em;transition:color var(--move)}
+.skill-heading .skill-id{display:block;margin-top:3px}
 .skill-id{font:400 .855rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:0;color:var(--text-secondary)}
 .skill-desc,.reference-copy p{font-size:1rem;line-height:1.8;color:var(--text-secondary);text-wrap:pretty}
-.skill-tools,.skill-tools div,.skill-action{display:flex;align-items:center}
-.skill-tools{justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
-.skill-actions{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.skill-action{white-space:nowrap;gap:7px;min-height:var(--touch);color:var(--accent);font-size:.94rem;width:fit-content}
-.skill-action svg,.skill-tools svg{width:17px;height:17px;stroke-width:1.9}
-.skill-card a[download]{position:relative;color:var(--text-secondary)}
+.skill-action{display:inline-flex;align-items:center;white-space:nowrap;gap:7px;min-height:var(--touch);color:var(--accent);font-size:.94rem}
+.skill-action svg{width:17px;height:17px;stroke-width:1.9}
+.skill-summary a[download]{position:relative;z-index:3;color:var(--text-secondary)}
+.skill-summary:has([aria-expanded=true]) .skill-heading{color:var(--accent)}
+.skill-summary [aria-expanded=true] .circle{color:white;background:var(--accent)}
 .skill-reference{margin-top:var(--gap)}
 .reference-link{border-block:1px solid var(--line);display:grid;grid-template-columns:21% minmax(0,1fr) auto;gap:clamp(18px,2.5vw,34px);align-items:center;padding:24px 0}
 .reference-art{position:relative;width:100%;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:var(--radius-xl);aspect-ratio:2;background:#101935;color:#fff}
@@ -573,63 +569,55 @@ dialog::backdrop{background:rgb(12 32 61 / var(--reader-backdrop-opacity));backd
 .reference-copy h3{font-size:1.45rem;letter-spacing:-.03em;margin-bottom:6px;transition:color var(--move)}
 .reference-link>.circle{width:42px;height:42px}
 .reference-copy p{max-width:43em}
-.skill-document{max-width:var(--article-max-width);margin:auto}
-.skill-tools{padding-bottom:22px}
-.skill-tools div{gap:18px}
-.skill-document .journal-back{gap:7px;white-space:nowrap}
-.skill-tools .cta{padding-inline:14px;gap:6px}
-.skill-document h1{font-size:clamp(1.7rem,3.3vw,2.3rem);line-height:1.35;letter-spacing:-.03em}
-.skill-document .skill-id{display:block;margin:8px 0 18px}
-.skill-note{padding:12px 16px;border-radius:var(--radius-lg);background:var(--surface-control);color:var(--text-secondary);font-size:.9rem;line-height:1.65}
-.skill-text{line-height:1.88;font-size:1.065rem;margin-top:26px}
-.skill-text h2{font-size:1.3rem;margin:26px 0 8px}
+.skill-document{margin:0 0 24px;padding:10px clamp(18px,5vw,64px) 14px;border-radius:var(--radius-xl);background:var(--color-paper-hover)}
+.skill-document>*{max-width:49rem;margin-inline:auto}
+.skill-tools,.skill-end{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.skill-tools{border-bottom:1px solid var(--line);padding-bottom:6px}
+.skill-end{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}
+.skill-note{flex:1 1 16rem;color:var(--text-secondary);font-size:.86rem;line-height:1.65}
+.skill-text{line-height:1.88;font-size:1.025rem;margin-top:18px}
+.skill-text h3{font-size:1.2rem;margin:24px 0 8px}
+.skill-text h3:first-child{margin-top:0}
 .skill-text p,.skill-text li{margin:0 0 14px}
 .skill-text ul{padding-left:1.25em}
 .skill-text li::marker{color:var(--accent)}
 .skill-text table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}
 .skill-text th{padding:8px 4px;background:var(--surface-control);border:1px solid var(--line);font-weight:400}
 .skill-text pre{font-size:.95rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
-.skill-document .article-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(hover:hover){
- .skill-card:has(.skill-link:hover) img{transform:scale(1.05)}
- .skill-card:has(.skill-link:hover) .skill-art svg{transform:translateY(-4px) rotate(-3deg)}
- .skill-card:has(.skill-link:hover) .skill-heading,.reference-link:hover h3,.skill-card a[download]:hover{color:var(--accent)}
+ .skill-summary:has(.detail-toggle:hover) .skill-heading,.reference-link:hover h3,.skill-summary a[download]:hover{color:var(--accent)}
+ .skill-summary .detail-toggle:hover .circle{color:white;background:var(--accent)}
  .skill-action:hover{text-decoration:underline;text-underline-offset:4px}
  .reference-link:hover .circle{background:var(--accent);color:white}
  .reference-link:hover .reference-art svg{transform:scale(1.15)}
 }
-@media(max-width:1020px) and (min-width:761px){
- .skill-heading{font-size:1.18rem}
- .skill-heading .skill-id{display:block;margin:3px 0 0}
- .skill-art{aspect-ratio:1.85}
+@media(max-width:980px) and (min-width:761px){
+ .skill-summary{grid-template-columns:22% minmax(0,1fr) auto 36px}
+ .skill-heading{font-size:1.12rem}
 }
 @media(max-width:760px){
- .skill-grid{grid-template-columns:1fr;gap:26px;margin-top:24px}
- .skill-art{aspect-ratio:2.25;max-height:210px}
- .skill-heading{margin:14px 0 5px}
- .skill-actions{padding-top:4px}
+ .skill-list{margin-top:24px}
+ .skill-summary{grid-template-columns:minmax(0,1fr) auto 36px;gap:8px 14px;padding:18px 0}
+ .skill-heading{font-size:1.13rem}
+ .skill-desc{grid-row:2;grid-column:1/-1;font-size:.95rem;line-height:1.7}
+ .skill-action{font-size:.875rem}
+ .skill-document{padding:8px 14px 12px;margin-bottom:18px}
+ .skill-tools{gap:0 8px}
+ .skill-tools .skill-id{font-size:.8rem}
  .reference-link{grid-template-columns:1fr auto;gap:16px;padding:18px 0}
  .reference-art{grid-column:1 / span 2;aspect-ratio:3}
  .reference-art em{font-size:2.25rem}
  .reference-link>.circle{align-self:start}
- .skill-tools{margin-top:-10px;padding-bottom:18px}
- .skill-tools div{gap:12px}
- .skill-tools:lang(en){column-gap:10px}
- .skill-tools:lang(en) .cta{padding-inline:10px}
- .skill-tools .journal-back,.skill-action{font-size:.875rem}
  .skill-text{font-size:1rem}
  .skill-text th{font-size:.82rem}
 }
 @media(max-width:480px){
- .skill-heading:lang(en) .skill-id{display:block;margin:3px 0 0}
  .site-nav{gap:12px}
  .bar{gap:9px}
  .site-nav:after{display:none}
  .language{min-width:38px}
 }
 @media(max-width:370px){
- .skill-tools button svg{display:none}
- .skill-tools .cta{padding-inline:10px}
  .site-nav{gap:9px}
  .language{min-width:30px}
  .bar{gap:6px}
@@ -959,48 +947,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <main class="wrap" id="journal-page" hidden></main>
 <main class="wrap" id="skills-page" hidden></main>
-<!-- Spot illustrations on the home page landscapes. -->
-<template id="skill-art">
-  <svg data-scene="day" viewBox="0 0 124 116" aria-hidden="true" stroke="#183b66">
-    <g transform="rotate(-7 60 58)">
-      <rect x="9" y="20" width="99" height="79" rx="10" fill="#396fa6"/>
-      <rect x="9" y="15" width="99" height="79" rx="10" fill="#fffdf6"/>
-      <path d="M10 34h97"/>
-      <g stroke="none"><circle cx="21" cy="25" r="3" fill="#ef795f"/><circle cx="31" cy="25" r="3" fill="#f5b141"/><circle cx="41" cy="25" r="3" fill="#5ab898"/></g>
-      <path d="M42 52 29 63l13 10m27-21 13 11-13 10M61 47 50 79" stroke-width="5.5" stroke="#2868bd"/>
-      <path d="m82 70 32 14-15 5-6 15z" fill="#ffbc54" stroke-width="3"/>
-    </g>
-  </svg>
-  <svg data-scene="snow" viewBox="0 0 124 116" aria-hidden="true" stroke="#203e5e">
-    <path d="m75 73 29 28" stroke-width="18"/>
-    <path d="m75 73 29 28" stroke-width="13" stroke="#f8b36d"/>
-    <path d="m84 78 21 20" stroke-width="4" stroke="#ffe1a2"/>
-    <path d="m75 72 10 10" stroke-width="17"/>
-    <circle cx="50" cy="48" r="41" fill="#518bba"/>
-    <circle cx="50" cy="46" r="39" fill="#fffdf6"/>
-    <circle cx="50" cy="46" r="32" fill="#ddf2ff"/>
-    <path d="M27 42q4-15 20-19M68 60l-6 5" stroke-width="5" stroke="white"/>
-    <g transform="rotate(-15 50 46)" stroke-width="3">
-      <path d="m46 39-7-10m15 10 7-10m-23 14-6-4m6 12h-7m8 7-5 5m28-20 6-4m-6 12h7m-8 7 5 5"/>
-      <ellipse cx="50" cy="41" rx="9" ry="9" fill="#203e5e"/>
-      <rect x="37.5" y="39" width="25" height="26" rx="11" fill="#f6805b"/>
-      <path d="M50 39v25"/>
-      <path d="M44 46h.2m11.6 0h.2M44 55h.2m11.6 0h.2" stroke-width="4"/>
-    </g>
-  </svg>
-  <svg data-scene="dusk" viewBox="0 0 124 116" aria-hidden="true" stroke="#34385a">
-    <g transform="rotate(7 55 58)">
-      <rect x="20" y="13" width="76" height="94" rx="9" fill="#9184cb"/>
-      <rect x="24" y="9" width="76" height="94" rx="9" fill="#fffdf6"/>
-      <rect x="44" y="4" width="36" height="13" rx="5" fill="#f4b362"/>
-      <path d="M55 34h31M55 52h24M55 70h15M38 87h24" stroke="#8a8db6" stroke-width="4.5"/>
-      <path d="m36 33 4 4 7-9m-11 23 4 4 7-9m-11 23 4 4 7-9" stroke-width="3" stroke="#5358a2"/>
-    </g>
-    <circle cx="89" cy="83" r="23" fill="#418c80"/>
-    <circle cx="89" cy="80" r="23" fill="#54b998"/>
-    <path d="m78 80 8 8 15-17" stroke="white" stroke-width="5.5"/>
-  </svg>
-</template>
 <template id="motion-art">
   <span class="reference-art" aria-hidden="true">
     <svg viewBox="0 0 300 150" preserveAspectRatio="none" stroke="none">
@@ -1403,8 +1349,7 @@ const objects=[
   '<path d="M15 66h68M20 61V48h11v13m10 0V37h11v24m10 0V25h11v36" fill="#b5d7ff"/><path d="m16 37 21-19 13 6L69 9"/><g fill="#ffb370"><circle cx="16" cy="37" r="4"/><circle cx="37" cy="18" r="4"/><circle cx="50" cy="24" r="4"/><circle cx="69" cy="9" r="4"/></g>'
 ];
 const symbols={
- arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
- back:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+ minus:'<path d="M5 12h14"/>',
  outbound:'<path d="M5 19 19 5M5 5h14v14"/>',
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>',
@@ -1477,13 +1422,13 @@ const local=(text,hash,cls)=>{const a=E('a',cls,text);a.href=hash;return a};
 const article=()=>articles.find(a=>location.hash==='#journal/'+a.slug);
 const skillsPage=$('#skills-page');
 const skills=[
-  {id:'owen-feature',scene:'day',title:['开发新功能','Building features'],
+  {id:'owen-feature',title:['开发新功能','Building features'],
     desc:['先说清用户要完成什么，再做出一条完整流程，最后像用户一样从头试一遍。',
           'Start with the user’s goal. Build one complete flow and try it the way a user would.']},
-  {id:'owen-debug',scene:'snow',title:['排查 Bug','Debugging'],
+  {id:'owen-debug',title:['排查 Bug','Debugging'],
     desc:['先复现问题，找到证据再改代码。修完后，用同样的输入重走一遍。',
           'Reproduce the bug, test the cause, then fix it. Retry the same steps with the same input.']},
-  {id:'owen-review',scene:'dusk',title:['代码审查','Code review'],
+  {id:'owen-review',title:['代码审查','Code review'],
     desc:['把需求和改动交给独立的 Agent 审查，再逐条核实它发现的问题。',
           'Give a fresh agent the requirements and the diff. Verify each issue it flags.']}
 ];
@@ -1656,33 +1601,45 @@ sheet.addEventListener('touchend',e=>{
 
 // Keep the files served to agents, readers and downloads identical.
 const skillPath=s=>'skills/'+s.id+'/SKILL.md';
-function skillDownload(s,compact=false){
-  const a=local(t(compact?'下载':'下载文件','Download'),'./'+skillPath(s),compact?'skill-action':'cta');
+function skillDownload(s){
+  const a=local(t('下载','Download'),'./'+skillPath(s),'skill-action');
   a.download=s.id+'.md';
   a.setAttribute('aria-label',t('下载 ','Download ')+s.id+'.md');
   a.prepend(icon('download'));
   return a;
 }
-function skillsIndex(){
+function skillsIndex(selected){
   const intro=E('header','intro'),heading=E('h1','',t('我在用的 Skills','Skills I use'));
   heading.tabIndex=-1;
   intro.append(heading,E('p','journal-deck',t(
     '和 AI 一起写代码时，有些要求我不想每次都重复。于是我把它们写成了 Skill。',
     'These are the instructions I got tired of repeating every time I sat down to code with AI.')));
-  const grid=E('div','skill-grid');
+  const list=E('div','skill-list');
   for(const s of skills){
-    const card=E('article','skill-card'),art=E('span','skill-art');
-    const drawing=$('#skill-art').content.querySelector('[data-scene="'+s.scene+'"]').cloneNode(true);
-    art.append(picture($('.scene.'+s.scene+' img').src,''),drawing);
+    const row=E('article','skill-row'),summary=E('header','skill-summary');
     const title=E('h2','skill-heading',t(...s.title));
     title.append(E('code','skill-id',s.id));
-    const actions=E('div','skill-actions');
-    const open=local(t('查看原文','Read skill'),'#skills/'+s.id,'skill-link skill-action');
-    open.setAttribute('aria-label',t('查看原文，','Read skill, ')+t(...s.title));
-    open.append(icon('arrow'));
-    actions.append(open,skillDownload(s,true));
-    card.append(art,title,E('p','skill-desc',t(...s.desc)),actions);
-    grid.append(card);
+    const toggle=E('button','detail-toggle'),panel=E('div','skill-document');
+    toggle.type='button';toggle.id='toggle-'+s.id;
+    toggle.append(E('span','circle'));
+    panel.id='panel-'+s.id;panel.hidden=true;
+    panel.setAttribute('role','region');
+    panel.setAttribute('aria-labelledby',toggle.id);
+    toggle.setAttribute('aria-controls',panel.id);
+    toggle.setAttribute('aria-label',t(...s.title));
+    toggle.onclick=()=>{
+      const next=panel.hidden?s:null;
+      // Keep shareable URLs without adding a history entry for every toggle.
+      active=next?'#skills/'+s.id:'#skills';
+      history.replaceState(history.state,'',active);
+      expandSkill(next);
+      const rect=summary.getBoundingClientRect();
+      if(rect.top<bar.offsetHeight||rect.bottom>innerHeight-96)summary.scrollIntoView({block:'start'});
+      toggle.focus({preventScroll:true});
+    };
+    summary.append(title,E('p','skill-desc',t(...s.desc)),skillDownload(s),toggle);
+    row.append(summary,panel);
+    list.append(row);
   }
   const reference=section('前端设计参考','Front-end inspiration','skill-reference');
   const motion=link('','https://motionsites.ai/','reference-link');
@@ -1693,7 +1650,20 @@ function skillsIndex(){
   arrow.append(icon('outbound'));
   motion.append($('#motion-art').content.cloneNode(true),copy,arrow);
   reference.append(motion);
-  skillsPage.replaceChildren(intro,grid,reference);
+  skillsPage.replaceChildren(intro,list,reference);
+  expandSkill(selected);
+}
+
+function expandSkill(selected){
+  for(const s of skills){
+    const toggle=$('#toggle-'+s.id),panel=$('#panel-'+s.id),open=s===selected;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.firstChild.replaceChildren(icon(open?'minus':'plus'));
+    panel.hidden=!open;
+    if(open)skillView(s,panel,toggle);
+    else panel.replaceChildren();
+  }
+  document.title=(selected?t(...selected.title):'Skills')+' · Owen';
 }
 
 // Render only the headings, lists, emphasis and table used in these files.
@@ -1704,7 +1674,7 @@ function skillBody(node,source){
   for(const line of source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,'').split(/\r?\n/)){
     if(!line||line.startsWith('# '))continue;
     if(!line.startsWith('- '))list=null;
-    if(line.startsWith('## ')){node.append(E('h2','',line.slice(3)));continue}
+    if(line.startsWith('## ')){node.append(E('h3','',line.slice(3)));continue}
     if(line.startsWith('|')){
       if(/^\|[-| :]+$/.test(line))continue;
       const table=E('table'),row=table.insertRow();
@@ -1719,30 +1689,23 @@ function skillBody(node,source){
     (list||node).append(block);
   }
 }
-function skillsBack(){
-  const a=local(t('返回 Skills','All skills'),'#skills','journal-back');
-  a.prepend(icon('back'));
-  return a;
-}
-// Same-document navigation restores scroll synchronously after the first read.
 const skillSources=new Map();
-async function skillView(s){
-  const doc=E('article','skill-document'),tools=E('div','skill-tools'),actions=E('div');
-  const copy=E('button','skill-action'),label=E('span','',t('复制原文','Copy'));
+async function skillView(s,panel,toggle){
+  const tools=E('div','skill-tools'),end=E('div','skill-end');
+  const copy=E('button','skill-action'),label=E('span','',t('复制原文','Copy source'));
   copy.type='button';copy.disabled=true;
   label.setAttribute('aria-live','polite');
   copy.append(icon('copy'),label);
-  actions.append(copy,skillDownload(s));tools.append(skillsBack(),actions);
-  const h=E('h1','',t(...s.title));h.tabIndex=-1;
-  const note=E('p','skill-note',t(
-    '下载后可将文件保存为 '+skillPath(s)+'。文中提到的可选记录模板不包含在下载文件中。',
-    'Save the file as '+skillPath(s)+'. The optional worksheet mentioned in the text is not included.'));
+  tools.append(E('code','skill-id','SKILL.md · MIT · '+t('中文原文','Chinese original')),copy);
   const body=E('div','skill-text',t('正在读取原文…','Loading…'));
-  body.lang=root.lang;
-  const bottom=E('nav','article-bottom');
-  bottom.append(skillsBack(),skillDownload(s,true));
-  doc.append(tools,h,E('code','skill-id',s.id+' · MIT · '+t('中文原文','Chinese original')),note,body,bottom);
-  skillsPage.replaceChildren(doc);
+  const note=E('p','skill-note',t(
+    '下载后可保存为 '+skillPath(s)+'。不含可选的记录模板。',
+    'Save as '+skillPath(s)+'. The optional worksheet is not included.'));
+  const collapse=E('button','skill-action',t('收起','Collapse'));
+  collapse.type='button';collapse.prepend(icon('minus'));
+  collapse.onclick=()=>toggle.click();
+  end.append(note,collapse);
+  panel.replaceChildren(tools,body,end);
   let source=skillSources.get(s.id);
   try{
     if(!source){
@@ -1753,14 +1716,14 @@ async function skillView(s){
       skillSources.set(s.id,source);
     }
   }catch{
-    if(!doc.isConnected)return;
+    if(!body.isConnected)return;
     body.lang=root.lang;
     body.replaceChildren(E('p','',t('暂时无法加载原文。','Could not load this file.')),
       link(t('在 GitHub 上查看','View on GitHub'),'https://github.com/OwenYWT/owenywt.github.io/blob/main/'+skillPath(s),'journal-back'));
-    actions.hidden=true;bottom.lastChild.remove();
+    copy.hidden=true;
     return;
   }
-  if(!doc.isConnected)return;
+  if(!body.isConnected)return;
   body.lang='zh-CN';
   skillBody(body,source);
   update();
@@ -1842,7 +1805,7 @@ let active=route(),queued=false;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function capture(){
   const edge=bar.offsetHeight+14;
-  const sel=active==='#portfolio'?'.entry,.repo-row':active==='#journal'?'.essay-index':active==='#skills'?'.skill-card,.reference-link':skill()?'.skill-text p,.skill-text li':'.article-text p';
+  const sel=active==='#portfolio'?'.entry,.repo-row':active==='#journal'?'.essay-index':active.startsWith('#skills')?'.skill-summary,.skill-text h3,.skill-text p,.skill-text li,.reference-link':'.article-text p';
   const nodes=all(sel);
   const idx=nodes.findIndex(n=>n.getBoundingClientRect().bottom>edge);
   if(idx<0||scrollY<=5)return {y:scrollY};
@@ -1884,14 +1847,13 @@ function show(){
   const onSkills=active==='#skills'||!!currentSkill;
   document.body.dataset.page=work?'portfolio':onSkills?'skills':'journal';
   $('#top').hidden=!work;journal.hidden=work||onSkills;skillsPage.hidden=!onSkills;
-  progress.hidden=!(essay||currentSkill);
+  progress.hidden=!essay;
   for(const el of all('.site-nav a')){
     if(el.dataset.page===document.body.dataset.page)el.setAttribute('aria-current','page');
     else el.removeAttribute('aria-current')
   }
   if(onSkills){
-    currentSkill?skillView(currentSkill):skillsIndex();
-    document.title=(currentSkill?t(...currentSkill.title):'Skills')+' · Owen';
+    skillsIndex(currentSkill);
     return;
   }
   if(!work)essay?essayView(essay):about();
@@ -1909,10 +1871,11 @@ langToggle.onclick=()=>{
   const p=capture();lang=t('en','zh');remember('language',lang);chrome();portfolio();show();restore(p);update();
 };
 window.addEventListener('hashchange',()=>{
+  if(location.hash===active)return;
   if(dialog.open)dismiss(true);
   const last=active;positions.set(last,capture());active=route();
   show();restore(positions.get(active));update();
-  const previous=last.startsWith(active+'/')?all('.essay-index,.skill-link').find(a=>a.hash===last):null;
+  const previous=active==='#journal'&&last.startsWith('#journal/')?all('.essay-index').find(a=>a.hash===last):null;
   (previous||$('main:not([hidden]) h1'))?.focus({preventScroll:true});
   if(!reducedMotion.matches)$('main:not([hidden])').animate([{opacity:.55},{opacity:1}],{duration:duration('--motion-panel'),easing:'ease-out'});
 });
